@@ -21,6 +21,7 @@ body {
 
 img {
     width: 100%;
+    height: auto;
     display: block;
 }
 
@@ -228,7 +229,7 @@ nav a:hover {
 }
 
 .racket-card img {
-    height: 430px;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     background-color: #ddd;
 }
@@ -240,6 +241,12 @@ nav a:hover {
 
 .racket-card p {
     padding: 0 20px;
+}
+
+.specs {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
 }
 
 .price {
@@ -451,8 +458,13 @@ footer p {
         gap: 8px;
     }
 
+    nav {
+        gap: 4px 10px;
+    }
+
     nav a {
         font-size: 12px;
+        padding: 4px 0;
     }
 
 
@@ -479,9 +491,8 @@ footer p {
 
     .hero-image img {
         width: 100%;
-        height: 300px;
-
-        object-fit: cover;
+        height: auto;
+        min-height: 0;
     }
 
     /* TEXT SECOND */
@@ -525,9 +536,8 @@ footer p {
 
     .racket-card img {
         width: 100%;
-        height: 300px;
-
-        object-fit: cover;
+        height: auto;
+        aspect-ratio: 4 / 5;
     }
 
 
@@ -554,9 +564,8 @@ footer p {
 
     .about-image img {
         width: 100%;
-        height: 300px;
-
-        object-fit: cover;
+        height: auto;
+        min-height: 0;
     }
 
     /* TEXT SECOND */
@@ -893,6 +902,11 @@ footer p {
         font-size: 15px;
     }
 
+    .whatsapp-button,
+    .email-button {
+        margin: 6px 4px;
+    }
+
 }
 
 
@@ -1106,7 +1120,7 @@ footer p {
     }
 
     .gallery-grid img {
-        height: 550px;
+        height: auto;
     }
 
     .gallery-button {
