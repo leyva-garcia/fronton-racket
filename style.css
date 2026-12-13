@@ -1241,3 +1241,507 @@ footer p {
     }
 
 }
+
+/* =====================================================
+   FRONTON RACKET CHALLENGE BANNER (only in index.html)
+   Every selector starts with .fr-game-, so the rest of
+   the website and gallery.html are not affected.
+===================================================== */
+
+.fr-game-banner {
+
+    /* COLORS */
+    --fr-game-orange: #FF6B00;          /* button and "CHALLENGE" */
+    --fr-game-orange-hover: #FF8126;
+    --fr-game-dark: #121212;
+    --fr-game-header: #222222;          /* same color as the website header */
+    --fr-game-green: #0B3D2A;           /* shown while the court image loads */
+    --fr-game-wood: #D69B55;
+
+    /* DIMENSIONS */
+    --fr-game-height: 340px;            /* minimum height, it grows if needed */
+    --fr-game-width: 1300px;            /* maximum width of the content */
+
+    /* ANIMATION */
+    --fr-game-speed: 0.35s;             /* hover effects */
+
+    /* Condensed fonts already installed on each system (same as the game) */
+    --fr-game-font: "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed",
+        "sans-serif-condensed", "Arial Narrow", Arial, sans-serif;
+
+    position: relative;
+    overflow: hidden;
+
+    background-color: var(--fr-game-dark);
+    border-bottom: 4px solid var(--fr-game-wood);
+}
+
+.fr-game-link {
+    position: relative;
+    isolation: isolate;
+
+    display: block;
+
+    color: white;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+
+/* BACKGROUND ARTWORK */
+
+.fr-game-artwork {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+
+    width: 72%;
+    overflow: hidden;
+
+    background-color: var(--fr-game-green);
+}
+
+.fr-game-artwork img,
+.fr-game-artwork video {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 62% 30%;
+
+    transition: transform 0.8s ease;
+}
+
+/* Shade: joins the header above and the dark text side */
+
+.fr-game-artwork::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(to bottom, var(--fr-game-header), rgba(34, 34, 34, 0) 22%),
+        linear-gradient(to right, var(--fr-game-dark) 2%, rgba(18, 18, 18, 0.8) 24%, rgba(18, 18, 18, 0) 58%);
+}
+
+.fr-game-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 22%;
+
+    background: linear-gradient(to bottom, var(--fr-game-header), rgba(34, 34, 34, 0));
+}
+
+
+/* CONTENT */
+
+.fr-game-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+
+    max-width: var(--fr-game-width);
+    min-height: var(--fr-game-height);
+    margin: 0 auto;
+    padding: 24px 30px;
+}
+
+.fr-game-text {
+    position: relative;
+    z-index: 1;
+
+    animation: frGameEnter 0.6s ease-out backwards;
+}
+
+.fr-game-badge {
+    display: inline-block;
+
+    padding: 3px 10px;
+
+    background-color: white;
+    color: var(--fr-game-dark);
+
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.fr-game-title {
+    margin-top: 10px;
+
+    font-family: var(--fr-game-font);
+    font-size: clamp(34px, 3.5vw, 46px);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+}
+
+.fr-game-title span {
+    display: block;
+
+    color: var(--fr-game-orange);
+
+    font-size: 1.75em;
+    line-height: 0.9;
+}
+
+.fr-game-challenge {
+    margin-top: 10px;
+
+    font-size: clamp(17px, 1.6vw, 21px);
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.fr-game-action {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 16px;
+}
+
+.fr-game-features {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.fr-game-extra {
+    color: #ccc;
+}
+
+.fr-game-slogan {
+    margin-top: 12px;
+
+    color: var(--fr-game-wood);
+
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+
+/* BUTTON */
+
+.fr-game-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+
+    min-height: 52px;
+    padding: 14px 30px;
+
+    background-color: var(--fr-game-orange);
+    color: var(--fr-game-dark);         /* dark text: white is hard to read on orange */
+
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    transition:
+        background-color var(--fr-game-speed) ease,
+        box-shadow var(--fr-game-speed) ease,
+        transform var(--fr-game-speed) ease;
+}
+
+/* White play icon on a dark circle */
+
+.fr-game-button i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+    padding-left: 2px;
+
+    border-radius: 50%;
+    background-color: var(--fr-game-dark);
+    color: white;
+
+    font-size: 12px;
+}
+
+
+/* PADDLE AND BALL */
+
+.fr-game-scene {
+    position: relative;
+    align-self: stretch;
+}
+
+.fr-game-scene .fr-game-paddle {
+    position: absolute;
+    top: -2px;
+    right: 13%;
+
+    width: auto;
+    height: 350px;
+
+    filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+
+    transform: rotate(24deg);
+    transform-origin: 50% 80%;
+    transition: transform var(--fr-game-speed) ease;
+}
+
+.fr-game-ball {
+    position: absolute;
+    top: 24%;
+    left: 24%;
+
+    width: 34px;
+    height: 34px;
+
+    /* Flight direction: the trail points back to the paddle */
+    transform: rotate(14deg);
+
+    animation: frGameBall 0.9s 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+    transition: transform var(--fr-game-speed) ease;
+}
+
+/* The ball, painted over its trail */
+
+.fr-game-ball::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFF6D0, #F2CF63 45%, #B98A22);
+}
+
+/* Orange motion trail */
+
+.fr-game-ball::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    left: 50%;
+
+    width: 190px;
+    height: 80%;
+
+    background: linear-gradient(to right, rgba(255, 107, 0, 0.85), rgba(255, 107, 0, 0));
+    clip-path: polygon(0 0, 100% 46%, 100% 54%, 0 100%);
+}
+
+
+/* HOVER AND KEYBOARD FOCUS */
+
+.fr-game-link:hover .fr-game-artwork img,
+.fr-game-link:hover .fr-game-artwork video {
+    transform: scale(1.03);
+}
+
+.fr-game-link:hover .fr-game-button,
+.fr-game-link:focus-visible .fr-game-button {
+    background-color: var(--fr-game-orange-hover);
+    box-shadow: 0 6px 26px rgba(255, 107, 0, 0.6);
+    transform: translateY(-3px);
+}
+
+.fr-game-link:hover .fr-game-paddle {
+    transform: rotate(18deg);
+}
+
+.fr-game-link:hover .fr-game-ball {
+    transform: rotate(14deg) translateX(-16px);
+}
+
+.fr-game-link:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -6px;
+}
+
+
+/* ENTRANCE ANIMATIONS (they play once) */
+
+@keyframes frGameEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+}
+
+@keyframes frGameBall {
+
+    from {
+        opacity: 0;
+        transform: rotate(14deg) translateX(170px);
+    }
+
+}
+
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .fr-game-title {
+        font-size: clamp(30px, 4vw, 41px);
+    }
+
+    .fr-game-action {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Optional texts go first when space is short */
+
+    .fr-game-extra {
+        display: none;
+    }
+
+    .fr-game-scene .fr-game-paddle {
+        right: 14%;
+    }
+
+    .fr-game-ball {
+        left: 8%;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .fr-game-banner {
+        --fr-game-height: 300px;
+    }
+
+    .fr-game-artwork {
+        width: 100%;
+    }
+
+    .fr-game-artwork img,
+    .fr-game-artwork video {
+        object-position: 70% 50%;
+    }
+
+    .fr-game-artwork::after {
+        background:
+            linear-gradient(to bottom, var(--fr-game-header), rgba(34, 34, 34, 0) 30%),
+            linear-gradient(to right, rgba(18, 18, 18, 0.95) 30%, rgba(18, 18, 18, 0.35));
+    }
+
+    .fr-game-content {
+        display: block;
+        position: relative;
+        padding: 20px 5% 22px;
+    }
+
+    .fr-game-badge {
+        font-size: 12px;
+    }
+
+    .fr-game-title {
+        font-size: clamp(26px, 8.4vw, 46px);
+    }
+
+    /* Sized to fit even when the phone only has wide fonts */
+
+    .fr-game-title span {
+        font-size: 1.45em;
+        line-height: 0.95;
+    }
+
+    /* Keep the right side free for the paddle */
+
+    .fr-game-challenge {
+        max-width: 62%;
+    }
+
+    .fr-game-features {
+        max-width: 60%;
+    }
+
+    .fr-game-slogan {
+        display: none;
+    }
+
+    .fr-game-button {
+        min-height: 50px;
+        padding: 12px 20px;
+
+        font-size: 17px;
+    }
+
+    .fr-game-scene {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+
+        width: 36%;
+        height: 210px;
+    }
+
+    .fr-game-scene .fr-game-paddle {
+        top: 14px;
+        right: 22%;
+
+        height: 225px;
+    }
+
+    .fr-game-ball {
+        top: 0;
+        left: -6%;
+
+        width: 22px;
+        height: 22px;
+    }
+
+    .fr-game-ball::before {
+        width: 100px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fr-game-text,
+    .fr-game-ball {
+        animation: none;
+    }
+
+    .fr-game-link *,
+    .fr-game-link:hover * {
+        transition: none;
+    }
+
+    .fr-game-link:hover .fr-game-artwork img,
+    .fr-game-link:hover .fr-game-artwork video,
+    .fr-game-link:hover .fr-game-button,
+    .fr-game-link:focus-visible .fr-game-button {
+        transform: none;
+    }
+
+    .fr-game-link:hover .fr-game-paddle {
+        transform: rotate(24deg);
+    }
+
+    .fr-game-link:hover .fr-game-ball {
+        transform: rotate(14deg);
+    }
+
+}

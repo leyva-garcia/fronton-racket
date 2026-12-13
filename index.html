@@ -80,6 +80,83 @@
     </header>
 
 
+    <!-- =====================================================
+         FRONTON RACKET CHALLENGE BANNER (promo del videojuego)
+         - Game URL: change the href of the link below (only place).
+         - Texts: edit them directly in this section.
+         - Artwork: images/game-banner-*.webp (see comments below).
+         - Colors, sizes and animations: style.css,
+           section "FRONTON RACKET CHALLENGE BANNER".
+    ====================================================== -->
+    <section id="game-banner" class="fr-game-banner">
+
+        <!-- GAME URL: edit href to point to another address -->
+        <a
+            href="https://fronton-racket-challenge.vercel.app/"
+            class="fr-game-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Jugar gratis a Fronton Racket Challenge en una nueva pestaña"
+        >
+
+            <!-- BACKGROUND ARTWORK: the court of the real game -->
+            <div class="fr-game-artwork">
+
+                <!-- FUTURE VIDEO: replace this whole <picture> with
+                     a muted <video autoplay muted loop playsinline poster="...">.
+                     The CSS already makes a <video> here fill the same space. -->
+                <picture>
+                    <source media="(max-width: 600px)" srcset="images/game-banner-mobile.webp" width="1080" height="810">
+                    <img src="images/game-banner-desktop.webp" alt="Cancha verde de frontón del videojuego Fronton Racket Challenge" width="1600" height="500" fetchpriority="high">
+                </picture>
+
+            </div>
+
+            <div class="fr-game-content">
+
+                <div class="fr-game-text">
+
+                    <p class="fr-game-badge">Nuevo videojuego</p>
+
+                    <h2 class="fr-game-title">
+                        Fronton Racket
+                        <span>Challenge</span>
+                    </h2>
+
+                    <p class="fr-game-challenge">¿Cuántos golpes podés conseguir en 60 segundos?</p>
+
+                    <div class="fr-game-action">
+
+                        <!-- Visual button: it is part of the link above -->
+                        <span class="fr-game-button">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i>
+                            Jugar gratis
+                        </span>
+
+                        <div class="fr-game-features">
+                            <p class="fr-game-description">Disponible para celular y computadora</p>
+                            <p class="fr-game-extra">Sin registro • Sin descargas obligatorias</p>
+                        </div>
+
+                    </div>
+
+                    <p class="fr-game-slogan">Del juego virtual a la cancha real.</p>
+
+                </div>
+
+                <!-- PADDLE AND BALL, in front of the court -->
+                <div class="fr-game-scene">
+                    <img class="fr-game-paddle" src="images/game-banner-paddle.webp" alt="Paleta de madera hecha a mano, pintada con llamas negras y el logo FR" width="363" height="900">
+                    <span class="fr-game-ball" aria-hidden="true"></span>
+                </div>
+
+            </div>
+
+        </a>
+
+    </section>
+
+
     <!-- HERO SECTION -->
     <section id="home" class="hero">
 
